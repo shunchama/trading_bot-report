@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEX prices (reference) - tbot daily report</title><meta property="og:title" content="DEX prices (reference) - tbot daily report"><meta property="og:site_name" content="tbot daily report"><meta property="og:type" content="website"><link rel="alternate" type="application/rss+xml" title="tbot daily report" href="feed.xml"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230969da'/><polyline points='5,23 12,15 18,19 27,8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>"><script>(()=>{let t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');let l=null;try{l=localStorage.getItem('tbot-lang')}catch(e){}if(l==='ja'||(!l&&(navigator.language||'').startsWith('ja'))){document.documentElement.classList.add('i18n-wait');setTimeout(()=>document.documentElement.classList.remove('i18n-wait'),2500)}})();</script><style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;color:#1f2328;background:#f6f8fa}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.25rem;margin:32px 0 8px;border-bottom:1px solid #d0d7de;padding-bottom:4px}
+h1 .tag{vertical-align:middle}
+.sub{color:#57606a;margin:0 0 16px}.note.warn{background:#ffebe9;border-color:#ff818266;margin:10px 0}
+.note.warn ul{margin:4px 0 0;padding-left:20px}html.dark .note.warn{background:#f8514926;border-color:#f8514966}.note{background:#fff8c5;border:1px solid #d4a72c55;padding:10px 12px;border-radius:6px;font-size:.9rem}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.card{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:10px 14px;flex:1 1 130px;max-width:200px}
+.card b{display:block;font-size:1.25rem}.card span{color:#57606a;font-size:.85rem}
+.tw{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;width:100%;background:#fff;font-size:.9rem}
+th,td{border:1px solid #d0d7de;padding:4px 8px;text-align:right;white-space:nowrap}th{background:#eaeef2}
+td.l,th.l{text-align:left}.pos{color:#cf222e}.neg{color:#4d8a00}
+img{max-width:100%;border:1px solid #d0d7de;border-radius:6px;background:#fff}
+.chart{margin:18px 0}details{margin:8px 0}summary{cursor:pointer;color:#0969da}
+footer{color:#57606a;font-size:.85rem;margin-top:40px}
+a{color:#0969da}
+.tag{display:inline-block;font-size:.72rem;padding:0 6px;margin-left:6px;border-radius:10px;background:#ddf4ff;color:#0969da;border:1px solid #54aeff66}
+.tag.held{background:#dafbe1;color:#1a7f37;border-color:#4ac26b66}.tag.traded{background:#eaeef2;color:#57606a;border-color:#d0d7de}
+.buy{color:#0969da;font-weight:600}.sell{color:#8250df;font-weight:600}
+.today{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:6px 16px;margin:12px 0}
+.today ul{margin:8px 0;padding-left:20px}.today li{margin:6px 0;line-height:1.5}.today li b{margin-right:4px}
+.chg{white-space:nowrap}.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0 20px}.more a{display:block;border:1px solid #d0d7de;border-radius:8px;padding:10px 12px;text-decoration:none;color:inherit;background:#fff}.more a:hover{border-color:#0969da}.more b{display:block;color:#0969da}.more span{font-size:.85rem;color:#57606a}html.dark .more a{background:#161b22;border-color:#30363d}html.dark .more b{color:#4493f8}html.dark .more span{color:#9198a1}.heat{display:inline-block;min-width:4.2em;padding:1px 6px;border-radius:4px}
+.cols{display:flex;flex-wrap:wrap;gap:16px}.cols>div{flex:1 1 320px;min-width:0}
+.share{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:18px;background:#1185fe;color:#fff;
+text-decoration:none;font-weight:600;font-size:.9rem}.share:hover{background:#0a6fd8}
+#top{position:fixed;right:18px;bottom:18px;z-index:10;padding:10px 16px;border-radius:24px;background:#0969da;
+color:#fff;text-decoration:none;font-weight:600;box-shadow:0 2px 8px #0004;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:.92;pointer-events:auto}#top:hover{opacity:1}
+nav.jump{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.9rem}[hidden]{display:none!important}
+th.sortable{cursor:pointer;user-select:none}th.sortable:hover{background:#dde3ea}
+th.sortable::after{content:" \2195";color:#8c959f;font-size:.8em}
+th[data-dir=asc]::after{content:" \25B2";color:#0969da}th[data-dir=desc]::after{content:" \25BC";color:#0969da}
+.tw td:first-child,.tw th:first-child{position:sticky;left:0;z-index:1}.tw td:first-child{background:#fff}
+nav.site{background:#24292f;margin:0 0 18px}nav.site div{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;
+flex-wrap:wrap;gap:4px 18px;align-items:center}nav.site a{color:#fff;text-decoration:none;font-size:.92rem}
+nav.site a.here{font-weight:700;text-decoration:underline;text-underline-offset:4px}nav.site b{color:#fff;margin-right:8px}
+.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.filter input,.filter select{font:inherit;
+font-size:.9rem;padding:5px 8px;border:1px solid #d0d7de;border-radius:6px;background:#fff}.filter input{flex:1 1 200px;max-width:320px}
+.filter .count{color:#57606a;font-size:.85rem}
+.bars{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:10px 14px;margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 70px;gap:8px;align-items:center;font-size:.88rem;margin:4px 0}
+.bar i{display:block;height:14px;border-radius:3px;background:#54aeff}.bar i.cash{background:#d0d7de}.bar span:last-child{text-align:right}
+.svgchart{position:relative;background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:4px}
+.svgchart svg{width:100%;height:auto;display:block;touch-action:pan-y}.svgchart text{font-size:12px;fill:#57606a}
+.tip{position:absolute;pointer-events:none;background:#24292fee;color:#fff;font-size:.82rem;padding:6px 9px;
+border-radius:6px;white-space:nowrap;display:none;line-height:1.45}
+.tip .tb{color:#4ac26b}.tip .tx{color:#ff8182}.tip .tp{color:#79c0ff}
+svg.spark{vertical-align:middle;margin-right:6px}td .spark+span{display:inline-block;min-width:2.6em}
+.periods{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.periods button,.gopts button{font:inherit;font-size:.85rem;
+padding:3px 12px;border:1px solid #d0d7de;background:#fff;color:#1f2328;border-radius:14px;cursor:pointer}
+.periods button.on,.gopts button.on{background:#0969da;color:#fff;border-color:#0969da}
+.ctype{margin-left:auto;display:inline-flex;gap:4px}html[lang=ja] .en,html:not([lang=ja]) .ja{display:none}
+.pchart:not(.candle) .c-candle,.pchart.candle .c-line,.gallery:not(.candle) .c-candle,.gallery.candle .c-line{display:none}
+.gallery.candle .gp svg{background:#000;border-radius:4px}.gallery.candle .gp text[fill="#4d8a00"]{fill:#a3e635}.gallery.candle .gp text[fill="#cf222e"]{fill:#ff7b72}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:#57606a;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.gopts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0;font-size:.9rem}
+.gopts select,.gpager button{font:inherit;font-size:.9rem;padding:4px 8px;border:1px solid #d0d7de;border-radius:6px;background:#fff;color:inherit}
+.gperiod{display:inline-flex;gap:4px}
+.gallery{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:10px;margin:10px 0}
+.gcard{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:6px 8px;min-width:0}
+.gcard svg{width:100%;height:auto;display:block}.gcard text{font-size:11px;font-weight:600}
+.gh{display:flex;justify-content:space-between;gap:6px;font-size:.84rem;white-space:nowrap}
+.gh .gn{overflow:hidden;text-overflow:ellipsis}.gsub{color:#57606a;font-size:.76rem;margin:1px 0 2px}
+.gpager{display:flex;gap:12px;align-items:center;justify-content:center;margin:10px 0}.gpager button:disabled{opacity:.4}
+button.star{border:0;background:none;padding:0 4px 0 0;cursor:pointer;font-size:1em;line-height:1;color:#8c959f;vertical-align:baseline}
+button.star::before{content:"\2606"}button.star.on{color:#d4a72c}button.star.on::before{content:"\2605"}
+button.star:hover{color:#bf8700}h1 button.star{font-size:.9em}
+nav.site form.search{margin-left:auto}nav.site form.search input{font:inherit;font-size:.85rem;width:170px;padding:4px 10px;
+border-radius:14px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff}nav.site form.search input::placeholder{color:#ffffffa0}
+nav.site form.search~button{margin-left:0}html.i18n-wait body{visibility:hidden}
+nav.site button.lang{font:inherit;font-size:.85rem;color:#fff;background:none;border:1px solid #ffffff40;border-radius:14px;
+padding:3px 10px;cursor:pointer;margin-left:auto}nav.site button.lang+button.theme{margin-left:0}
+nav.site button.theme{margin-left:auto;font:inherit;font-size:.85rem;color:#fff;background:#ffffff1f;border:1px solid #ffffff40;
+border-radius:14px;padding:3px 12px;cursor:pointer}nav.site button.theme:hover{background:#ffffff33}
+html.dark{color-scheme:dark}
+html.dark body{color:#e6edf3;background:#0d1117}html.dark nav.site{background:#161b22;border-bottom:1px solid #30363d}
+html.dark a,html.dark summary{color:#4493f8}html.dark nav.site a{color:#e6edf3}html.dark a.share{color:#fff}
+html.dark .sub,html.dark footer,html.dark .card span,html.dark .filter .count,html.dark .svgchart text{color:#9198a1;fill:#9198a1}
+html.dark .note{background:#bb800926;border-color:#bb800966}
+html.dark h2{border-color:#30363d}
+html.dark .card,html.dark table,html.dark .today,html.dark .bars,html.dark .svgchart,html.dark .tw td:first-child,
+html.dark .filter input,html.dark .filter select{background:#161b22;border-color:#30363d;color:#e6edf3}
+html.dark th,html.dark td{border-color:#30363d}html.dark th{background:#21262d}html.dark th.sortable:hover{background:#2d333b}
+html.dark img{border-color:#30363d;filter:brightness(.92)}
+html.dark .pos{color:#ff7b72}html.dark .neg{color:#a3e635}html.dark .buy{color:#4493f8}html.dark .sell{color:#ab7df8}
+html.dark .tag{background:#388bfd26;color:#4493f8;border-color:#388bfd66}
+html.dark .tag.held{background:#2ea04326;color:#3fb950;border-color:#2ea04366}
+html.dark .tag.traded{background:#21262d;color:#9198a1;border-color:#30363d}
+html.dark .heat{color:#e6edf3}html.dark .bar i{background:#388bfd}html.dark .bar i.cash{background:#30363d}
+html.dark .svgchart line[stroke="#eaeef2"],html.dark .svgchart line[stroke="#f0f2f4"]{stroke:#21262d}
+html.dark .svgchart line[stroke="#afb8c1"],html.dark .svgchart line[stroke="#8c959f"]{stroke:#484f58}
+html.dark .svgchart [stroke="#0969da"]{stroke:#4493f8}html.dark .svgchart line.hover,html.dark .spark [stroke="#57606a"]{stroke:#9198a1}
+html.dark .svgchart [stroke="#1a7f37"],html.dark .spark [stroke="#1a7f37"]{stroke:#3fb950}
+html.dark .svgchart [fill="#1a7f37"]{fill:#3fb950}html.dark .svgchart [stroke="#cf222e"]{stroke:#f85149}
+html.dark .tip{background:#2d333bf0;border:1px solid #444c56}
+html.dark .periods button,html.dark .gopts button{background:#161b22;border-color:#30363d;color:#e6edf3}
+html.dark .periods button.on,html.dark .gopts button.on{background:#1f6feb;border-color:#1f6feb}
+html.dark .gcard,html.dark .gopts select,html.dark .gpager button{background:#161b22;border-color:#30363d;color:#e6edf3}
+html.dark .gsub{color:#9198a1}html.dark .gcard [stroke="#1a7f37"]{stroke:#3fb950}html.dark .gcard [fill="#1a7f37"]{fill:#3fb950}
+html.dark .gcard [stroke="#cf222e"]{stroke:#f85149}html.dark .gcard text[fill="#cf222e"]{fill:#f85149}
+html.dark .gcard [stroke="#4d8a00"]{stroke:#a3e635}html.dark .gcard text[fill="#4d8a00"]{fill:#a3e635}
+html.dark .legend{color:#9198a1}html.dark .svgchart [stroke="#24292f"],html.dark .legend [stroke="#24292f"]{stroke:#e6edf3}
+html.dark .svgchart [stroke="#8250df"],html.dark .legend [stroke="#8250df"]{stroke:#ab7df8}
+.pchart.candle .svgchart{background:#000;border-color:#000}.pchart.candle .svgchart text{fill:#c9d1d9}
+.pchart.candle .svgchart line[stroke="#eaeef2"],.pchart.candle .svgchart line[stroke="#f0f2f4"]{stroke:#1d3f9e}
+.pchart.candle .svgchart line[stroke="#afb8c1"]{stroke:#3d63c9}.pchart.candle .svgchart [stroke="#8250df"]{stroke:#d2a8ff}
+.pchart.candle .svgchart [stroke="#24292f"],.pchart.candle .svgchart line.hover{stroke:#e6edf3}
+.pchart.candle .svgchart [fill="#8c959f"]{fill:#6f86ff;fill-opacity:.1}.pchart.candle .svgchart [fill="#1a7f37"]{fill:#3fb950}
+.card span span,.card b span{font-size:inherit}.card b span{color:inherit}.card .pos{color:#cf222e}.card .neg{color:#4d8a00}
+html.dark .card b span{color:inherit}html.dark .card .pos{color:#ff7b72}html.dark .card .neg{color:#a3e635}
+@media (max-width:640px){main{padding:14px 10px 40px}h1{font-size:1.3rem}h2{font-size:1.1rem}
+.card{flex:1 1 40%;max-width:none;padding:8px 10px}.card b{font-size:1.05rem}table{font-size:.8rem}th,td{padding:3px 6px}
+#top{right:10px;bottom:10px;padding:8px 12px}nav.site div{gap:4px 12px;padding:8px 10px}.bar{grid-template-columns:110px 1fr 56px}}
+</style></head><body><nav class="site"><div><b>tbot</b><a href="index.html">Daily report</a><a href="market.html">Market &amp; ranking</a><a href="flows.html">Foreign investors</a><a href="fx.html">USD/JPY</a><a href="history.html">Trade history</a><a href="charts.html">Charts</a><a href="signals.html">Signal record</a><a href="about.html">How it works</a><a href="lab.html">Strategy lab</a><a href="archive.html">Archive</a><form class="search" role="search"><input type="search" list="stock-list" placeholder="Find a stock" aria-label="Find a stock by code or name" autocomplete="off"><datalist id="stock-list"><option value="141A Trial Holdings"><option value="147A SORACOM"><option value="1605 Inpex"><option value="1617 ETF TOPIX-17 Foods"><option value="1618 ETF TOPIX-17 Energy Resources"><option value="1619 ETF TOPIX-17 Construction &amp; Materials"><option value="1620 ETF TOPIX-17 Raw Materials &amp; Chemicals"><option value="1621 ETF TOPIX-17 Pharmaceutical"><option value="1622 ETF TOPIX-17 Automobiles &amp; Transport Equip."><option value="1623 ETF TOPIX-17 Steel &amp; Nonferrous Metals"><option value="1624 ETF TOPIX-17 Machinery"><option value="1625 ETF TOPIX-17 Electric Appliances &amp; Precision"><option value="1626 ETF TOPIX-17 IT &amp; Services, Others"><option value="1627 ETF TOPIX-17 Electric Power &amp; Gas"><option value="1628 ETF TOPIX-17 Transportation &amp; Logistics"><option value="1629 ETF TOPIX-17 Commercial &amp; Wholesale Trade"><option value="1630 ETF TOPIX-17 Retail Trade"><option value="1631 ETF TOPIX-17 Banks"><option value="1632 ETF TOPIX-17 Financials (ex Banks)"><option value="1633 ETF TOPIX-17 Real Estate"><option value="186A Astroscale Holdings"><option value="1925 Daiwa House Industry"><option value="1928 Sekisui House"><option value="215A Timee"><option value="2160 GNI Group"><option value="219A Heartseed"><option value="2413 M3"><option value="2502 Asahi Group Holdings"><option value="2503 Kirin Holdings"><option value="2768 Sojitz"><option value="278A Terra Drone"><option value="2802 Ajinomoto"><option value="290A Synspective"><option value="2914 Japan Tobacco"><option value="2986 LA Holdings"><option value="299A Kurashiru"><option value="319A Gijutsu Shokei Kikou"><option value="3382 Seven &amp; i Holdings"><option value="3402 Toray Industries"><option value="3407 Asahi Kasei"><option value="3479 TKP"><option value="3659 Nexon"><option value="3692 FFRI Security"><option value="3905 Datasection"><option value="4005 Sumitomo Chemical"><option value="4062 Ibiden"><option value="4063 Shin-Etsu Chemical"><option value="4151 Kyowa Kirin"><option value="4188 Mitsubishi Chemical Group"><option value="4258 Amiya"><option value="4259 ExaWizards"><option value="4307 Nomura Research Institute"><option value="4377 ONE CAREER"><option value="4385 Mercari"><option value="4417 Global Security Experts"><option value="4419 Finatext Holdings"><option value="4431 Smaregi"><option value="4452 Kao"><option value="4478 freee"><option value="4502 Takeda Pharmaceutical"><option value="4503 Astellas Pharma"><option value="4507 Shionogi"><option value="4519 Chugai Pharmaceutical"><option value="4523 Eisai"><option value="4543 Terumo"><option value="4568 Daiichi Sankyo"><option value="456A HUMAN MADE"><option value="4578 Otsuka Holdings"><option value="4588 Oncolys BioPharma"><option value="4592 SanBio"><option value="464A QPS Holdings"><option value="4661 Oriental Land"><option value="4689 LY Corp"><option value="4704 Trend Micro"><option value="4755 Rakuten Group"><option value="485A PowerX"><option value="4894 Cuorips"><option value="4901 Fujifilm Holdings"><option value="4911 Shiseido"><option value="5020 ENEOS Holdings"><option value="5108 Bridgestone"><option value="5243 note"><option value="5253 COVER"><option value="5401 Nippon Steel"><option value="5411 JFE Holdings"><option value="5713 Sumitomo Metal Mining"><option value="5802 Sumitomo Electric Industries"><option value="5803 Fujikura"><option value="581A GO"><option value="5842 Integral"><option value="593A TIER IV"><option value="6098 Recruit Holdings"><option value="6146 Disco"><option value="6178 Japan Post Holdings"><option value="6273 SMC"><option value="6301 Komatsu"><option value="6305 Hitachi Construction Machinery"><option value="6326 Kubota"><option value="6367 Daikin Industries"><option value="6479 MinebeaMitsumi"><option value="6501 Hitachi"><option value="6503 Mitsubishi Electric"><option value="6506 Yaskawa Electric"><option value="652A Toggle Holdings"><option value="6594 Nidec"><option value="6613 QD Laser"><option value="6645 Omron"><option value="6701 NEC"><option value="6702 Fujitsu"><option value="6723 Renesas Electronics"><option value="6752 Panasonic Holdings"><option value="6758 Sony Group"><option value="6762 TDK"><option value="6857 Advantest"><option value="6861 Keyence"><option value="6869 Sysmex"><option value="6902 Denso"><option value="6920 Lasertec"><option value="6954 Fanuc"><option value="6971 Kyocera"><option value="6981 Murata Manufacturing"><option value="6988 Nitto Denko"><option value="7011 Mitsubishi Heavy Industries"><option value="7012 Kawasaki Heavy Industries"><option value="7013 IHI"><option value="7182 Japan Post Bank"><option value="7201 Nissan Motor"><option value="7203 Toyota Motor"><option value="7259 Aisin"><option value="7267 Honda Motor"><option value="7269 Suzuki Motor"><option value="7270 Subaru"><option value="7272 Yamaha Motor"><option value="7326 SBI Insurance Group"><option value="7532 Pan Pacific International Holdings"><option value="7685 BuySell Technologies"><option value="7733 Olympus"><option value="7735 Screen Holdings"><option value="7741 HOYA"><option value="7751 Canon"><option value="7803 Bushiroad"><option value="7806 MTG"><option value="7832 Bandai Namco Holdings"><option value="7911 Toppan Holdings"><option value="7974 Nintendo"><option value="8001 Itochu"><option value="8002 Marubeni"><option value="8031 Mitsui &amp; Co"><option value="8035 Tokyo Electron"><option value="8053 Sumitomo Corp"><option value="8058 Mitsubishi Corp"><option value="8267 Aeon"><option value="8306 Mitsubishi UFJ Financial Group"><option value="8309 Sumitomo Mitsui Trust Group"><option value="8316 Sumitomo Mitsui Financial Group"><option value="8411 Mizuho Financial Group"><option value="8591 ORIX"><option value="8601 Daiwa Securities Group"><option value="8604 Nomura Holdings"><option value="8630 Sompo Holdings"><option value="8725 MS&amp;AD Insurance Group Holdings"><option value="8750 Daiichi Life Group"><option value="8766 Tokio Marine Holdings"><option value="8801 Mitsui Fudosan"><option value="8802 Mitsubishi Estate"><option value="9020 East Japan Railway"><option value="9021 West Japan Railway"><option value="9022 Central Japan Railway"><option value="9101 Nippon Yusen"><option value="9104 Mitsui O.S.K. Lines"><option value="9107 Kawasaki Kisen Kaisha"><option value="9166 GENDA"><option value="9201 Japan Airlines"><option value="9202 ANA Holdings"><option value="9348 ispace"><option value="9432 NTT"><option value="9433 KDDI"><option value="9434 SoftBank Corp"><option value="9501 Tokyo Electric Power Company Holdings"><option value="9502 Chubu Electric Power"><option value="9503 Kansai Electric Power"><option value="9531 Tokyo Gas"><option value="9697 Capcom"><option value="9766 Konami Group"><option value="9843 Nitori Holdings"><option value="9983 Fast Retailing"><option value="9984 SoftBank Group"></datalist></form><button type="button" class="lang" lang="ja" aria-label="日本語 / English">日本語</button><button type="button" class="theme" aria-label="Switch dark mode">Dark</button></div></nav><main><p><a href="market.html">&larr; Market &amp; ranking</a></p><h1>DEX prices (reference)</h1><p class="sub">Around-the-clock prices from a crypto exchange &middot; page generated 2026-12-05 23:57 JST.</p><p class="note">This page is generated automatically by a hobby trading bot. It is not investment advice and not a recommendation to buy or sell any security. The paper account uses imaginary money; past and simulated results do not guarantee future results.</p><p class="note">For reference only. These are perpetual futures on Hyperliquid, a crypto exchange (its "xyz" markets), not the official index or futures prices. Some trade very little, and they keep trading at night and at weekends while the markets they follow are closed, so a price can drift from where those markets will open.</p><p class="note" id="dex-weekend" hidden>It is the weekend: the markets these prices follow are closed, so they move on this exchange's own trading alone.</p><p class="sub" id="dex-status"><span class="en">Loading the prices&hellip;</span><span class="ja">価格を読み込み中&hellip;</span></p><div class="tw"><table id="t-dex"><tr><th class="l">Instrument</th><th class="">Price</th><th class="">24h change</th><th class="">vs last close</th><th class="">Oracle price</th><th class="">24h volume</th><th class="">Open interest</th></tr><tr><td class="l"><span data-coin="xyz:JP225">Nikkei 225</span> <small>JP225</small></td><td class=""><span data-k="px">-</span></td><td class=""><span data-k="day">-</span></td><td class=""><span data-k="ref">-</span></td><td class=""><span data-k="oracle">-</span></td><td class=""><span data-k="vol">-</span></td><td class=""><span data-k="oi">-</span></td></tr><tr><td class="l"><span data-coin="xyz:JPY">USD/JPY</span> <small>JPY</small></td><td class=""><span data-k="px">-</span></td><td class=""><span data-k="day">-</span></td><td class=""><span data-k="ref">-</span></td><td class=""><span data-k="oracle">-</span></td><td class=""><span data-k="vol">-</span></td><td class=""><span data-k="oi">-</span></td></tr><tr><td class="l"><span data-coin="xyz:EWJ">iShares MSCI Japan ETF (EWJ)</span> <small>EWJ</small></td><td class=""><span data-k="px">-</span></td><td class=""><span data-k="day">-</span></td><td class="">-</td><td class=""><span data-k="oracle">-</span></td><td class=""><span data-k="vol">-</span></td><td class=""><span data-k="oi">-</span></td></tr><tr><td class="l"><span data-coin="xyz:SP500">S&amp;P 500</span> <small>SP500</small></td><td class=""><span data-k="px">-</span></td><td class=""><span data-k="day">-</span></td><td class="">-</td><td class=""><span data-k="oracle">-</span></td><td class=""><span data-k="vol">-</span></td><td class=""><span data-k="oi">-</span></td></tr><tr><td class="l"><span data-coin="xyz:XYZ100">XYZ100 (US tech stocks index)</span> <small>XYZ100</small></td><td class=""><span data-k="px">-</span></td><td class=""><span data-k="day">-</span></td><td class="">-</td><td class=""><span data-k="oracle">-</span></td><td class=""><span data-k="vol">-</span></td><td class=""><span data-k="oi">-</span></td></tr><tr><td class="l"><span data-coin="xyz:DRAM">Roundhill Memory ETF (DRAM)</span> <small>DRAM</small></td><td class=""><span data-k="px">-</span></td><td class=""><span data-k="day">-</span></td><td class="">-</td><td class=""><span data-k="oracle">-</span></td><td class=""><span data-k="vol">-</span></td><td class=""><span data-k="oi">-</span></td></tr><tr><td class="l"><span data-coin="xyz:GOLD">Gold</span> <small>GOLD</small></td><td class=""><span data-k="px">-</span></td><td class=""><span data-k="day">-</span></td><td class="">-</td><td class=""><span data-k="oracle">-</span></td><td class=""><span data-k="vol">-</span></td><td class=""><span data-k="oi">-</span></td></tr><tr><td class="l"><span data-coin="xyz:CL">WTI crude oil</span> <small>CL</small></td><td class=""><span data-k="px">-</span></td><td class=""><span data-k="day">-</span></td><td class="">-</td><td class=""><span data-k="oracle">-</span></td><td class=""><span data-k="vol">-</span></td><td class=""><span data-k="oi">-</span></td></tr></table></div><p class="sub"><span class="en">vs last close: against the last Tokyo close in this report (Nikkei 225 close 59,944.73 (2026-12-04); USD/JPY 160.94 (2026-12-04)). Oracle price: the outside price the exchange tracks (the Price follows trading on the exchange itself). Volume and open interest in US dollars: small numbers mean a thin market.</span><span class="ja">直近終値との差:このレポートの直近の東京の終値との差(日経平均の終値 59,944.73(2026-12-04)、ドル円 160.94(2026-12-04))。オラクル価格:取引所が基準にしている外部の価格(価格欄は取引所での売買の値)。売買代金と建玉は米ドルで、小さいほど取引の薄い市場です。</span></p><h2>Nikkei 225 on the exchange, last 48 hours</h2><p class="sub">Hourly closes (times in JST); blue dashed line = the last Nikkei 225 close in this report.</p><div id="dex-chart"><p class="sub">&hellip;</p></div><p class="sub">Prices come straight from Hyperliquid's public API to your browser; this site does not store them. If the page shows no prices, the exchange could not be reached.</p><footer><p>This page is generated automatically by a hobby trading bot. It is not investment advice and not a recommendation to buy or sell any security. The paper account uses imaginary money; past and simulated results do not guarantee future results.</p></footer><script>
+(() => {
+  const API = "https://api.hyperliquid.xyz/info", DEX = "xyz", REF = {"xyz:JP225": {"v": 59944.73, "d": "2026-12-04"}, "xyz:JPY": {"v": 160.935, "d": "2026-12-04"}}, EVERY = 30 * 1000;
+  const CHART = "xyz:JP225", HOURS = 48;
+  const $ = s => document.querySelector(s);
+  const post = body => fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                   body: JSON.stringify(body)})
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  const dg = v => Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 10 ? 2 : 3;
+  const fmt = (v, d) => v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+  const sign = v => (v > 0 ? '+' : '') ;
+  const chg = (now, base) => {
+    if (!(base > 0)) return '-';
+    const d = now - base, p = d / base * 100, cls = d > 0 ? 'pos' : d < 0 ? 'neg' : '';
+    return `<span class="${cls}" data-v="${p.toFixed(3)}">${sign(d)}${fmt(d, dg(now))} (${sign(p)}${p.toFixed(2)}%)</span>`;
+  };
+  const usd = v => !(v > 0) ? '-' : v >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M'
+    : v >= 1e3 ? '$' + (v / 1e3).toFixed(0) + 'K' : '$' + v.toFixed(0);
+  const both = (en, ja) => `<span class="en">${en}</span><span class="ja">${ja}</span>`;
+  const set = (row, k, html, v) => { const c = row.querySelector(`[data-k="${k}"]`); if (!c) return;
+                                     c.innerHTML = html; if (v !== undefined) c.dataset.v = v; };
+  const rows = {};
+  document.querySelectorAll('[data-coin]').forEach(el => { rows[el.dataset.coin] = el.closest('tr'); });
+
+  // Weekends (Saturday 6:00 to Monday 8:00 in Tokyo): the markets these follow are closed
+  const weekend = () => {
+    const t = new Date(Date.now() + 9 * 3600e3), d = t.getUTCDay(), h = t.getUTCHours();
+    return d === 0 || (d === 6 && h >= 6) || (d === 1 && h < 8);
+  };
+
+  async function prices() {
+    const [meta, ctxs] = await post({type: 'metaAndAssetCtxs', dex: DEX});
+    meta.universe.forEach((a, i) => {
+      const row = rows[a.name]; if (!row) return;
+      const c = ctxs[i], mark = +c.markPx, prev = +c.prevDayPx;
+      set(row, 'px', fmt(mark, dg(mark)), mark);
+      set(row, 'day', chg(mark, prev));
+      const ref = REF[a.name];
+      if (ref) set(row, 'ref', chg(mark, ref.v));
+      set(row, 'oracle', c.oraclePx ? fmt(+c.oraclePx, dg(mark)) : '-', c.oraclePx || 0);
+      set(row, 'vol', usd(+c.dayNtlVlm), +c.dayNtlVlm);
+      set(row, 'oi', usd(+c.openInterest * mark), +c.openInterest * mark);
+    });
+    const t = new Date().toLocaleTimeString('en-GB', {timeZone: 'Asia/Tokyo'});
+    $('#dex-status').innerHTML = both(`Updated ${t} JST; refreshed every ${EVERY / 1000} seconds while this page is open.`,
+                                      `${t} 更新(このページを開いている間、${EVERY / 1000}秒ごとに更新)。`);
+    $('#dex-weekend').hidden = !weekend();
+  }
+
+  async function chart() {
+    const end = Date.now(), box = $('#dex-chart');
+    const bars = await post({type: 'candleSnapshot', req: {coin: CHART, interval: '1h', startTime: end - HOURS * 3600e3,
+                                                          endTime: end}});
+    if (!bars.length) return;
+    const W = 1000, H = 240, L = 64, R = 16, T = 14, B = 206, ref = REF[CHART];
+    const close = bars.map(b => +b.c), vals = [...bars.map(b => +b.h), ...bars.map(b => +b.l), ...(ref ? [ref.v] : [])];
+    let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.08 || hi * 0.01; lo -= pad; hi += pad;
+    const x = i => L + (W - L - R) * (bars.length > 1 ? i / (bars.length - 1) : 0.5);
+    const y = v => T + (hi - v) / (hi - lo) * (B - T);
+    const p = [];
+    const step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4))), unit = [1, 2, 5, 10].map(k => k * step)
+      .find(u => (hi - lo) / u <= 5);
+    for (let v = Math.ceil(lo / unit) * unit; v <= hi; v += unit)
+      p.push(`<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="#eaeef2"/>` +
+             `<text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${fmt(v, 0)}</text>`);
+    bars.forEach((b, i) => {
+      const d = new Date(b.t + 9 * 3600e3), hh = d.getUTCHours();
+      if (hh % 6 === 0) p.push(`<text x="${x(i).toFixed(1)}" y="${H - 10}" text-anchor="middle">` +
+        (hh === 0 ? `${d.getUTCMonth() + 1}/${d.getUTCDate()}` : `${hh}:00`) + '</text>');
+    });
+    if (ref) p.push(`<line x1="${L}" x2="${W - R}" y1="${y(ref.v).toFixed(1)}" y2="${y(ref.v).toFixed(1)}" ` +
+                    `stroke="#0969da" stroke-dasharray="5 4"/><text x="${W - R}" y="${(y(ref.v) - 5).toFixed(1)}" ` +
+                    `text-anchor="end" fill="#0969da">${fmt(ref.v, 0)}</text>`);
+    p.push(`<polyline points="${close.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ')}" fill="none" ` +
+           `stroke="${close[close.length - 1] >= close[0] ? '#cf222e' : '#4d8a00'}" stroke-width="1.8"/>`);
+    box.innerHTML = `<div class="svgchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${CHART}">${p.join('')}</svg></div>`;
+  }
+
+  const run = () => prices().catch(e => {
+    $('#dex-status').innerHTML = both(`Could not load the prices (${e.message}); trying again in ${EVERY / 1000} seconds.`,
+                                      `価格を読み込めませんでした(${e.message})。${EVERY / 1000}秒後にもう一度試します。`);
+  });
+  run(); chart().catch(() => {});
+  setInterval(() => { if (!document.hidden) run(); }, EVERY);
+  setInterval(() => { if (!document.hidden) chart().catch(() => {}); }, 300e3);
+})();
+</script></main><a id="top" href="#" title="Back to the top" aria-label="Back to the top">&uarr; Top</a><script src="site.js?v=fb699aefc6"></script><script src="i18n.js?v=c38fb8652e"></script></body></html>

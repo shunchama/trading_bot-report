@@ -1,0 +1,31 @@
+﻿date,code,side,qty,price,commission,reason,name
+2026-09-01,5020,buy,300,1320.8638,0.0,signal_entry,ENEOS Holdings
+2026-09-01,4188,buy,300,1177.6406,0.0,signal_entry,Mitsubishi Chemical Group
+2026-09-01,9021,buy,200,2968.79,0.0,signal_entry,West Japan Railway
+2026-09-01,1618,buy,14,36078.03,0.0,signal_entry,ETF TOPIX-17 Energy Resources
+2026-09-08,4188,sell,300,1149.5557,0.0,stop,Mitsubishi Chemical Group
+2026-09-09,4523,buy,100,4535.3547,0.0,signal_entry,Eisai
+2026-09-30,1618,sell,14,35202.39,0.0,stop_gap,ETF TOPIX-17 Energy Resources
+2026-10-01,9433,buy,200,2904.9517,0.0,signal_entry,KDDI
+2026-10-02,9021,sell,200,2881.5585,0.0,stop_gap,West Japan Railway
+2026-10-05,6702,buy,100,4039.0185,0.0,signal_entry,Fujitsu
+2026-10-08,5020,sell,300,1350.917,0.0,stop,ENEOS Holdings
+2026-10-08,4523,sell,100,4583.6639,0.0,stop,Eisai
+2026-10-09,7267,buy,300,1757.3782,0.0,signal_entry,Honda Motor
+2026-10-09,5108,buy,100,3891.945,0.0,signal_entry,Bridgestone
+2026-10-15,9433,sell,200,2852.573,0.0,signal_exit,KDDI
+2026-10-15,4661,buy,100,3036.5175,0.0,signal_entry,Oriental Land
+2026-10-29,5108,sell,100,3918.04,0.0,signal_exit,Bridgestone
+2026-10-29,7269,buy,200,2089.5442,0.0,signal_entry,Suzuki Motor
+2026-10-30,6702,sell,100,3785.1065,0.0,stop_gap,Fujitsu
+2026-11-02,4911,buy,100,3816.9075,0.0,signal_entry,Shiseido
+2026-11-11,7267,sell,300,1810.038,0.0,stop,Honda Motor
+2026-11-12,8001,buy,100,2381.19,0.0,signal_entry,Itochu
+2026-11-18,7269,sell,200,2103.7855,0.0,stop,Suzuki Motor
+2026-11-19,9432,buy,3200,169.9849,0.0,signal_entry,NTT
+2026-11-24,9432,sell,3200,165.2174,0.0,signal_exit,NTT
+2026-11-24,8766,buy,600,578.289,0.0,signal_entry,Tokio Marine Holdings
+2026-11-24,8001,sell,100,2220.1831,0.0,stop,Itochu
+2026-11-25,7751,buy,100,4849.4235,0.0,signal_entry,Canon
+2026-12-04,4661,sell,100,3614.2333,0.0,stop,Oriental Land
+2026-12-08,1621,buy,14,36178.08,0.0,signal_entry,ETF TOPIX-17 Pharmaceutical
